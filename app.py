@@ -7,90 +7,119 @@ st.set_page_config(
     layout="wide"
 )
 
-# 注入標準商務藍配色 CSS
+# 注入「暖米白方格紙 + 橘紅/炭黑」工具箱風格 CSS
 st.markdown("""
 <style>
-    /* 整體乾淨淺灰底 */
+    /* 1. 整體暖米白方格紙背景 */
     .stApp {
-        background-color: #F5F7FA;
-        color: #1F2937;
+        background-color: #F7F3EB;
+        background-image:
+            linear-gradient(to right, rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+        background-size: 28px 28px;
+        color: #1F1F1F;
     }
-    /* 頂部留白 */
+    /* 隱藏左側邊欄，改為置中單欄排版 */
+    section[data-testid="stSidebar"] {
+        display: none;
+    }
+    /* 內容置中並限制最大寬度 */
     .block-container {
+        max-width: 920px !important;
         padding-top: 2.5rem !important;
-        padding-bottom: 3rem !important;
-        max-width: 1150px;
+        padding-bottom: 4rem !important;
+        margin: 0 auto;
     }
-    /* 標題區 */
-    .minimal-header {
-        margin-bottom: 1.8rem;
-        border-bottom: 2px solid #E5E7EB;
-        padding-bottom: 1rem;
+    /* 頂部麵包屑小字 */
+    .breadcrumb {
+        font-size: 0.85rem;
+        color: #6B655D;
+        margin-bottom: 0.5rem;
     }
-    .minimal-header h1 {
-        font-size: 1.85rem;
-        font-weight: 700;
-        color: #1E3A8A;
-        margin: 0;
+    .breadcrumb span {
+        color: #E04A1A;
+        font-weight: 500;
     }
-    .minimal-header p {
-        color: #4B5563;
+    /* 主標題 */
+    .page-title {
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: #1A1A1A;
+        margin: 0 0 0.3rem 0;
+        letter-spacing: -0.02em;
+    }
+    .page-subtitle {
         font-size: 0.95rem;
-        margin-top: 0.35rem;
-        margin-bottom: 0;
+        color: #5C564F;
+        margin-bottom: 1rem;
     }
-    /* 數據卡片：純白底＋細灰框 */
+    /* 左側橘紅線條的說明卡片 */
+    .desc-box {
+        background-color: #EFEAE0;
+        border-left: 3px solid #E04A1A;
+        padding: 0.9rem 1.2rem;
+        font-size: 0.92rem;
+        color: #33302C;
+        line-height: 1.6;
+        margin-bottom: 1.2rem;
+    }
+    /* 粗黑分隔線 */
+    .thick-divider {
+        border-top: 2px solid #1A1A1A;
+        margin: 1.5rem 0 1.8rem 0;
+    }
+    /* 數據卡片：純白底＋俐落黑框 */
     div[data-testid="stMetric"] {
         background-color: #FFFFFF;
-        border: 1px solid #E5E7EB;
-        border-radius: 10px;
-        padding: 1.25rem 1.4rem;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        border: 1px solid #1A1A1A;
+        border-radius: 6px;
+        padding: 1rem 1.2rem;
+        box-shadow: 2px 2px 0px #1A1A1A;
     }
     div[data-testid="stMetricLabel"] {
-        color: #6B7280 !important;
+        color: #5C564F !important;
         font-size: 0.85rem !important;
-        font-weight: 500 !important;
+        font-weight: 600 !important;
     }
     div[data-testid="stMetricValue"] {
-        color: #111827 !important;
-        font-size: 1.9rem !important;
-        font-weight: 700 !important;
+        color: #1A1A1A !important;
+        font-size: 1.75rem !important;
+        font-weight: 800 !important;
     }
-    /* 側邊欄 */
-    section[data-testid="stSidebar"] {
-        background-color: #FFFFFF;
-        border-right: 1px solid #E5E7EB;
-    }
-    /* 下載按鈕：標準商務藍 */
+    /* 下載按鈕：亮橘紅色 */
     .stDownloadButton button {
-        background-color: #2563EB;
+        background-color: #E04A1A;
         color: #FFFFFF;
         border-radius: 6px;
-        border: none;
-        padding: 0.55rem 1.25rem;
+        border: 1px solid #1A1A1A;
+        padding: 0.55rem 1.3rem;
         font-size: 0.9rem;
-        font-weight: 500;
-        transition: all 0.2s;
+        font-weight: 600;
+        box-shadow: 2px 2px 0px #1A1A1A;
     }
     .stDownloadButton button:hover {
-        background-color: #1D4ED8;
+        background-color: #C43D12;
         color: #FFFFFF;
     }
-    /* 分頁標籤 */
+    /* 分頁標籤樣式 */
     .stTabs [data-baseweb="tab-list"] {
         gap: 1.5rem;
-        border-bottom: 1px solid #E5E7EB;
+        border-bottom: 1px solid #D1CBC0;
     }
     .stTabs [data-baseweb="tab"] {
         font-size: 0.95rem;
-        font-weight: 500;
-        color: #6B7280;
-        padding-bottom: 0.75rem;
+        font-weight: 600;
+        color: #5C564F;
     }
     .stTabs [aria-selected="true"] {
-        color: #2563EB !important;
-        border-bottom-color: #2563EB !important;
+        color: #E04A1A !important;
+        border-bottom-color: #E04A1A !important;
+    }
+    /* 輸入框外框加深 */
+    div[data-baseweb="input"], div[data-baseweb="select"] > div {
+        border: 1px solid #1A1A1A !important;
+        border-radius: 4px !important;
+        background-color: #FFFFFF !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -105,35 +134,44 @@ def update_from_slider():
 
 def update_from_input():
     st.session_state.budget = st.session_state.budget_input
-    # 滑桿範圍限制在 100~1000，若輸入超出此範圍則避免報錯
     st.session_state.budget_slider = min(max(st.session_state.budget_input, 100), 1000)
 
-# 1. 頂部標題
+# 1. 頂部標題與說明區
 st.markdown("""
-<div class="minimal-header">
-    <h1>低碳混凝土選型系統</h1>
-    <p>BIM 算量與 AI 強度預測 — 在預算與工期限制下找出最佳減碳配比</p>
+<div class="breadcrumb"><span>首頁</span>  /  低碳混凝土選型系統</div>
+<div class="page-title">低碳混凝土選型系統</div>
+<div class="page-subtitle">結合 BIM 算量與 AI 強度預測，在預算與工期限制下自動計算最佳減碳配比</div>
+<div class="desc-box">
+    本工具支援上傳 BIM 模型 (.ifc) 或構件體積表 (.csv)。使用者設定總預算上限與要求拆模工期後，系統將比較傳統混凝土方案與低碳最佳化方案之總碳排放量，並產出建議採購明細。
 </div>
+<div style="font-size: 0.8rem; color: #7A746B; margin-bottom: 0.6rem;">最後更新   2026-12-23  |  目前狀態：模擬數據展示中</div>
+<div class="thick-divider"></div>
 """, unsafe_allow_html=True)
 
-# 2. 側邊欄
-with st.sidebar:
-    st.markdown("#### 參數設定")
-    uploaded_file = st.file_uploader("上傳模型 (.ifc) 或體積表 (.csv)", type=["ifc", "csv"])
+# 2. 中央參數輸入區（左右兩欄並排，取代側邊欄）
+col_left, col_right = st.columns(2, gap="large")
+
+with col_left:
+    st.markdown("**步驟一：上傳檔案**")
+    uploaded_file = st.file_uploader("上傳 BIM 模型 (.ifc) 或體積表 (.csv)", type=["ifc", "csv"])
     st.write("")
-    
-    # 預算：滑桿 + 自行輸入框
+    st.markdown("**要求拆模工期（天）**")
+    demold_days = st.selectbox("選擇最短拆模天數", options=[7, 14, 28], index=0, label_visibility="collapsed")
+
+with col_right:
+    st.markdown("**步驟二：設定總預算上限（萬元）**")
     st.slider(
-        "總預算上限（萬元）",
+        "拖曳調整預算",
         min_value=100,
         max_value=1000,
         value=min(max(st.session_state.budget, 100), 1000),
         step=50,
         key="budget_slider",
-        on_change=update_from_slider
+        on_change=update_from_slider,
+        label_visibility="collapsed"
     )
     st.number_input(
-        "或自行輸入預算（萬元）",
+        "或直接輸入預算金額（萬元）",
         min_value=0,
         max_value=5000,
         value=st.session_state.budget,
@@ -141,17 +179,15 @@ with st.sidebar:
         key="budget_input",
         on_change=update_from_input
     )
-    budget = st.session_state.budget
 
-    st.write("")
-    demold_days = st.selectbox("要求拆模工期（天）", options=[7, 14, 28], index=0)
-    st.divider()
-    st.caption("資料狀態：模擬數據展示中")
+budget = st.session_state.budget
 
 if uploaded_file is not None:
-    st.toast(f"已載入：{uploaded_file.name}")
+    st.toast(f"已載入檔案：{uploaded_file.name}")
 
-# 3. 模擬數據（避免預算輸入過大導致碳排變負數，加上 max(0, ...) 保護）
+st.markdown('<div style="margin: 1.5rem 0;"></div>', unsafe_allow_html=True)
+
+# 3. 模擬計算結果
 baseline_carbon = 1250
 optimized_carbon = max(0, int(1250 - (budget * 0.6)))
 saved_carbon = baseline_carbon - optimized_carbon
@@ -167,7 +203,7 @@ st.write("")
 st.write("")
 
 # 5. 分頁區塊
-tab1, tab2 = st.tabs(["減碳效益對比", "採購明細與匯出"])
+tab1, tab2 = st.tabs(["減碳效益對比", "建議採購單與匯出"])
 
 with tab1:
     st.write("")
@@ -181,12 +217,13 @@ with tab1:
         y="碳排放量 (tCO2e)",
         color="方案",
         text="碳排放量 (tCO2e)",
-        color_discrete_sequence=["#9CA3AF", "#2563EB"]
+        color_discrete_sequence=["#9E988E", "#E04A1A"]
     )
     fig.update_traces(
         textposition="outside",
-        textfont=dict(size=14, color="#1F2937"),
-        marker_line_width=0,
+        textfont=dict(size=14, color="#1A1A1A"),
+        marker_line_color="#1A1A1A",
+        marker_line_width=1.2,
         width=0.45
     )
     fig.update_layout(
@@ -194,8 +231,8 @@ with tab1:
         paper_bgcolor="#FFFFFF",
         showlegend=False,
         margin=dict(t=40, b=30, l=20, r=20),
-        yaxis=dict(showgrid=True, gridcolor="#F3F4F6", title=""),
-        xaxis=dict(title="", tickfont=dict(size=13, color="#374151")),
+        yaxis=dict(showgrid=True, gridcolor="#EFEAE0", title=""),
+        xaxis=dict(title="", tickfont=dict(size=13, color="#1A1A1A")),
         height=380
     )
     st.plotly_chart(fig, use_container_width=True)
