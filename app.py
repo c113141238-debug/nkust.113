@@ -7,180 +7,121 @@ st.set_page_config(
     layout="wide"
 )
 
-# 注入標準商務藍配色 CSS
+# 定義簡約 SVG 線條圖示
+ICON_CUBE = """<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E04A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 10px;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>"""
+
+ICON_UPLOAD = """<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E04A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -3px; margin-right: 6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>"""
+
+ICON_CLOCK = """<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E04A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -3px; margin-right: 6px;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>"""
+
+ICON_SLIDER = """<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E04A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -3px; margin-right: 6px;"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>"""
+
+ICON_BAR = """<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -3px; margin-right: 6px;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>"""
+
+ICON_TABLE = """<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -3px; margin-right: 6px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>"""
+
+# 注入「暖米白方格紙 + 橘紅/炭黑」工具箱風格 CSS
 st.markdown("""
 <style>
-    /* 整體乾淨淺灰底 */
+    /* 1. 整體暖米白方格紙背景 */
     .stApp {
-        background-color: #F5F7FA;
-        color: #1F2937;
+        background-color: #F7F3EB;
+        background-image:
+            linear-gradient(to right, rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+        background-size: 28px 28px;
+        color: #1F1F1F;
     }
-    /* 頂部留白 */
+    /* 隱藏左側邊欄，改為置中單欄排版 */
+    section[data-testid="stSidebar"] {
+        display: none;
+    }
+    /* 內容置中並限制最大寬度 */
     .block-container {
+        max-width: 920px !important;
         padding-top: 2.5rem !important;
-        padding-bottom: 3rem !important;
-        max-width: 1150px;
+        padding-bottom: 4rem !important;
+        margin: 0 auto;
     }
-    /* 標題區 */
-    .minimal-header {
-        margin-bottom: 1.8rem;
-        border-bottom: 2px solid #E5E7EB;
-        padding-bottom: 1rem;
+    /* 頂部麵包屑小字 */
+    .breadcrumb {
+        font-size: 0.85rem;
+        color: #6B655D;
+        margin-bottom: 0.5rem;
     }
-    .minimal-header h1 {
-        font-size: 1.85rem;
-        font-weight: 700;
-        color: #1E3A8A;
-        margin: 0;
+    .breadcrumb span {
+        color: #E04A1A;
+        font-weight: 500;
     }
-    .minimal-header p {
-        color: #4B5563;
+    /* 主標題 */
+    .page-title {
+        display: flex;
+        align-items: center;
+        font-size: 2.1rem;
+        font-weight: 800;
+        color: #1A1A1A;
+        margin: 0 0 0.35rem 0;
+        letter-spacing: -0.02em;
+    }
+    .page-subtitle {
         font-size: 0.95rem;
-        margin-top: 0.35rem;
-        margin-bottom: 0;
+        color: #5C564F;
+        margin-bottom: 1rem;
     }
-    /* 數據卡片：純白底＋細灰框 */
+    /* 左側橘紅線條的說明卡片 */
+    .desc-box {
+        background-color: #EFEAE0;
+        border-left: 3px solid #E04A1A;
+        padding: 0.9rem 1.2rem;
+        font-size: 0.92rem;
+        color: #33302C;
+        line-height: 1.6;
+        margin-bottom: 1.2rem;
+    }
+    /* 粗黑分隔線 */
+    .thick-divider {
+        border-top: 2px solid #1A1A1A;
+        margin: 1.5rem 0 1.8rem 0;
+    }
+    /* 區塊小標題 */
+    .section-label {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #1A1A1A;
+        margin-bottom: 0.45rem;
+    }
+    /* 數據卡片：純白底＋俐落黑框 */
     div[data-testid="stMetric"] {
         background-color: #FFFFFF;
-        border: 1px solid #E5E7EB;
-        border-radius: 10px;
-        padding: 1.25rem 1.4rem;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        border: 1px solid #1A1A1A;
+        border-radius: 6px;
+        padding: 1rem 1.2rem;
+        box-shadow: 2px 2px 0px #1A1A1A;
     }
     div[data-testid="stMetricLabel"] {
-        color: #6B7280 !important;
+        color: #5C564F !important;
         font-size: 0.85rem !important;
-        font-weight: 500 !important;
+        font-weight: 600 !important;
     }
     div[data-testid="stMetricValue"] {
-        color: #111827 !important;
-        font-size: 1.9rem !important;
-        font-weight: 700 !important;
+        color: #1A1A1A !important;
+        font-size: 1.75rem !important;
+        font-weight: 800 !important;
     }
-    /* 側邊欄 */
-    section[data-testid="stSidebar"] {
-        background-color: #FFFFFF;
-        border-right: 1px solid #E5E7EB;
-    }
-    /* 下載按鈕：標準商務藍 */
+    /* 下載按鈕：亮橘紅色 */
     .stDownloadButton button {
-        background-color: #2563EB;
+        background-color: #E04A1A;
         color: #FFFFFF;
         border-radius: 6px;
-        border: none;
-        padding: 0.55rem 1.25rem;
+        border: 1px solid #1A1A1A;
+        padding: 0.55rem 1.3rem;
         font-size: 0.9rem;
-        font-weight: 500;
-        transition: all 0.2s;
+        font-weight: 600;
+        box-shadow: 2px 2px 0px #1A1A1A;
     }
     .stDownloadButton button:hover {
-        background-color: #1D4ED8;
+        background-color: #C43D12;
         color: #FFFFFF;
     }
-    /* 分頁標籤 */
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 1.5rem;
-        border-bottom: 1px solid #E5E7EB;
-    }
-    .stTabs [data-baseweb="tab"] {
-        font-size: 0.95rem;
-        font-weight: 500;
-        color: #6B7280;
-        padding-bottom: 0.75rem;
-    }
-    .stTabs [aria-selected="true"] {
-        color: #2563EB !important;
-        border-bottom-color: #2563EB !important;
-    }
-</style>
-""", unsafe_allow_html=True)
-
-# 1. 頂部標題
-st.markdown("""
-<div class="minimal-header">
-    <h1>低碳混凝土選型系統</h1>
-    <p>BIM 算量與 AI 強度預測 — 在預算與工期限制下找出最佳減碳配比</p>
-</div>
-""", unsafe_allow_html=True)
-
-# 2. 側邊欄
-with st.sidebar:
-    st.markdown("#### 參數設定")
-    uploaded_file = st.file_uploader("上傳模型 (.ifc) 或體積表 (.csv)", type=["ifc", "csv"])
-    st.write("")
-    budget = st.slider("總預算上限（萬元）", min_value=100, max_value=1000, value=500, step=50)
-    demold_days = st.selectbox("要求拆模工期（天）", options=[7, 14, 28], index=0)
-    st.divider()
-    st.caption("資料狀態：模擬數據展示中")
-
-if uploaded_file is not None:
-    st.toast(f"已載入：{uploaded_file.name}")
-
-# 3. 模擬數據
-baseline_carbon = 1250
-optimized_carbon = int(1250 - (budget * 0.6))
-saved_carbon = baseline_carbon - optimized_carbon
-saved_pct = round((saved_carbon / baseline_carbon) * 100, 1)
-
-# 4. 關鍵數據卡片
-c1, c2, c3 = st.columns(3)
-c1.metric("傳統方案碳排", f"{baseline_carbon:,} tCO2e")
-c2.metric("最佳化方案碳排", f"{optimized_carbon:,} tCO2e", f"-{saved_pct}%")
-c3.metric("預估總減碳量", f"{saved_carbon:,} tCO2e")
-
-st.write("")
-st.write("")
-
-# 5. 分頁區塊
-tab1, tab2 = st.tabs(["減碳效益對比", "採購明細與匯出"])
-
-with tab1:
-    st.write("")
-    chart_data = pd.DataFrame({
-        "方案": ["傳統混凝土方案", "AI 最佳化低碳方案"],
-        "碳排放量 (tCO2e)": [baseline_carbon, optimized_carbon]
-    })
-    fig = px.bar(
-        chart_data,
-        x="方案",
-        y="碳排放量 (tCO2e)",
-        color="方案",
-        text="碳排放量 (tCO2e)",
-        color_discrete_sequence=["#9CA3AF", "#2563EB"]
-    )
-    fig.update_traces(
-        textposition="outside",
-        textfont=dict(size=14, color="#1F2937"),
-        marker_line_width=0,
-        width=0.45
-    )
-    fig.update_layout(
-        plot_bgcolor="rgba(0,0,0,0)",
-        paper_bgcolor="#FFFFFF",
-        showlegend=False,
-        margin=dict(t=40, b=30, l=20, r=20),
-        yaxis=dict(showgrid=True, gridcolor="#F3F4F6", title=""),
-        xaxis=dict(title="", tickfont=dict(size=13, color="#374151")),
-        height=380
-    )
-    st.plotly_chart(fig, use_container_width=True)
-
-with tab2:
-    st.write("")
-    purchase_order = pd.DataFrame({
-        "構件類別": ["柱 (Column)", "梁 (Beam)", "板 (Slab)"],
-        "推薦低碳配方": ["LC-Mix 04 (高爐石 30%)", "LC-Mix 07 (飛灰 20%)", "LC-Mix 02 (低鹼低碳)"],
-        "需求體積 (m3)": [120, 180, 350],
-        "預估單價 (元/m3)": [3200, 3100, 2950]
-    })
-    purchase_order["預估小計 (元)"] = purchase_order["需求體積 (m3)"] * purchase_order["預估單價 (元/m3)"]
-    st.dataframe(purchase_order, use_container_width=True, hide_index=True)
-
-    st.write("")
-    csv_data = purchase_order.to_csv(index=False).encode("utf-8-sig")
-    st.download_button(
-        label="下載建議採購單 (CSV)",
-        data=csv_data,
-        file_name="低碳混凝土採購單.csv",
-        mime="text/csv"
-    )
+    /* 分頁標籤樣式 */
+    .stTabs [data-baseweb="tab
